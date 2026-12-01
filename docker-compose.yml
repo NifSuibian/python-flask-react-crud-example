@@ -13,7 +13,8 @@ services:
       - "8084:4433"
     environment:
       PYTHONPATH: /app
-      FLASK_APP: app.http.api.endpoints
+      FLASK_APP: app.http.api.endpoints:app
+      FLASK_ENV: development
       MONGO_URL: mongodb://mongo_user:mongo_secret@mongo:27017/
     depends_on:
       - mongo
