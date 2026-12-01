@@ -11,7 +11,8 @@ RUN pip install --no-cache-dir \
     flask-cors==3.0.7 \
     flask-oidc==1.4.0
 COPY . .
-ENV FLASK_APP=app/http/api/endpoints.py
+ENV PYTHONPATH=/app
+ENV FLASK_APP=app.http.api.endpoints
 ENV MONGO_URL=mongodb://mongo_user:mongo_secret@mongo:27017/
 EXPOSE 4433
 CMD ["flask", "run", "--host=0.0.0.0", "--port=4433"]

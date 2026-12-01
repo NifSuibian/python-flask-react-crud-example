@@ -12,6 +12,8 @@ services:
     ports:
       - "8084:4433"
     environment:
+      PYTHONPATH: /app
+      FLASK_APP: app.http.api.endpoints
       MONGO_URL: mongodb://mongo_user:mongo_secret@mongo:27017/
     depends_on:
       - mongo
